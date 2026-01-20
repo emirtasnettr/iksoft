@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Brand */
+  --brand: #16B24B;
+  --brand-dark: #119A3F;
+  --brand-ink: #071A0E;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-ink: var(--brand-ink);
+  --font-sans: var(--font-montserrat);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+@layer components {
+  .ui-card {
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+  }
+
+  .ui-btn-primary {
+    border-radius: 0.75rem;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 800;
+  }
+  .ui-btn-primary:hover {
+    background: var(--brand-dark);
+  }
+
+  .ui-btn-secondary {
+    border-radius: 0.75rem;
+    background: #fff;
+    color: rgba(17, 17, 17, 0.9);
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    font-weight: 800;
+  }
+  .ui-btn-secondary:hover {
+    background: rgba(17, 17, 17, 0.04);
+  }
+}
+
+@layer utilities {
+  /*
+    Dashboard theme overrides:
+    Dashboard kodları şu an büyük ölçüde blue/indigo Tailwind sınıfları ile yazılmış.
+    Tüm dashboardları tek tek refactor etmeden, /dashboard layout wrapper'ı üzerinden
+    bu renkleri brand (#16B24B) ile map'liyoruz.
+  */
+  .dashboardTheme .bg-blue-600 { background-color: var(--brand) !important; }
+  .dashboardTheme .bg-blue-700 { background-color: var(--brand-dark) !important; }
+  .dashboardTheme .hover\:bg-blue-700:hover { background-color: var(--brand-dark) !important; }
+  .dashboardTheme .bg-indigo-600 { background-color: var(--brand) !important; }
+  .dashboardTheme .bg-indigo-700 { background-color: var(--brand-dark) !important; }
+  .dashboardTheme .hover\:bg-indigo-700:hover { background-color: var(--brand-dark) !important; }
+
+  .dashboardTheme .text-blue-600 { color: var(--brand) !important; }
+  .dashboardTheme .text-blue-700 { color: var(--brand-dark) !important; }
+  .dashboardTheme .hover\:text-blue-700:hover { color: var(--brand-dark) !important; }
+  .dashboardTheme .text-indigo-600 { color: var(--brand) !important; }
+  .dashboardTheme .text-indigo-700 { color: var(--brand-dark) !important; }
+  .dashboardTheme .hover\:text-indigo-700:hover { color: var(--brand-dark) !important; }
+
+  .dashboardTheme .border-blue-200 { border-color: color-mix(in oklab, var(--brand) 22%, transparent) !important; }
+  .dashboardTheme .border-blue-300 { border-color: color-mix(in oklab, var(--brand) 30%, transparent) !important; }
+  .dashboardTheme .border-indigo-200 { border-color: color-mix(in oklab, var(--brand) 22%, transparent) !important; }
+  .dashboardTheme .border-indigo-300 { border-color: color-mix(in oklab, var(--brand) 30%, transparent) !important; }
+
+  /* Dashboard base surface */
+  .dashboardTheme {
+    background:
+      radial-gradient(900px 520px at 12% 0%, color-mix(in oklab, var(--brand) 16%, transparent) 0%, transparent 62%),
+      radial-gradient(780px 420px at 92% 8%, rgba(17, 17, 17, 0.06) 0%, transparent 62%),
+      #f8fafc;
+  }
+
+  /* Input/checkbox focus rings (blue -> brand) */
+  .dashboardTheme .focus\:ring-blue-500:focus { --tw-ring-color: color-mix(in oklab, var(--brand) 35%, transparent) !important; }
+  .dashboardTheme .focus\:ring-blue-300\/50:focus { --tw-ring-color: color-mix(in oklab, var(--brand) 28%, transparent) !important; }
+  .dashboardTheme .focus\:border-blue-500:focus { border-color: var(--brand) !important; }
+  .dashboardTheme .focus\:border-blue-600:focus { border-color: var(--brand) !important; }
+  .dashboardTheme .text-blue-500 { color: var(--brand) !important; }
+
+  /* Common blue/indigo gradients -> brand gradients (keep premium feel, avoid mismatched colors) */
+  .dashboardTheme .from-blue-200 { --tw-gradient-from: color-mix(in oklab, var(--brand) 25%, white) !important; }
+  .dashboardTheme .from-blue-400,
+  .dashboardTheme .from-blue-500,
+  .dashboardTheme .from-blue-600,
+  .dashboardTheme .from-indigo-400,
+  .dashboardTheme .from-indigo-500,
+  .dashboardTheme .from-indigo-600 {
+    --tw-gradient-from: var(--brand) !important;
+  }
+  .dashboardTheme .via-indigo-400,
+  .dashboardTheme .via-indigo-500,
+  .dashboardTheme .via-blue-500 {
+    --tw-gradient-via: color-mix(in oklab, var(--brand) 88%, black) !important;
+  }
+  .dashboardTheme .to-indigo-400,
+  .dashboardTheme .to-indigo-500,
+  .dashboardTheme .to-indigo-600,
+  .dashboardTheme .to-blue-500,
+  .dashboardTheme .to-blue-600 {
+    --tw-gradient-to: color-mix(in oklab, var(--brand) 70%, black) !important;
+  }
+}
